@@ -24,7 +24,7 @@ from services.minor_guard.exceptions import (
 logger = logging.getLogger("server")
 
 
-app = FastAPI(title="Face Detector", version=APP_VERSION)
+app = FastAPI(title="Face Control", version=APP_VERSION)
 
 
 @app.exception_handler(MinorDetectedError)

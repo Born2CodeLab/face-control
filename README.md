@@ -70,7 +70,7 @@ pip install -r requirements.ml_safe_detector_cpu.txt
 
 #### uv
 ```bash
-python -m pip instyall uv
+python -m pip install uv
 uv sync --extra {MINOR_GUARD_PROVIDER} [--extra {DEVICE}]
 ```
 
