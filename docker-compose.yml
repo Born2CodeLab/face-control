@@ -1,0 +1,27 @@
+# docker compose --progress=plain build
+# docker compose up --build -d && docker compose logs -f
+
+services:
+  face-detector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - EXTRA=${EXTRA:- --extra opencv}
+    env_file:
+      - .env
+    ports:
+      - "8003:8003"
+    volumes:
+      - models:/app/models
+    networks:
+      - fd_network
+    mem_limit: 1.5g           # ← 2GB max
+    memswap_limit: 1.5g       # ← No swap (set equal to mem_limit)
+
+volumes:
+  models:
+
+networks:
+  fd_network:
+
